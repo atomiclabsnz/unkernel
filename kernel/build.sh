@@ -144,7 +144,7 @@ need_clang() {
 git_am() {
 	local dir="$1"
 	shift
-	if ! git -C "$dir" -c user.name=unkernel -c user.email=unkernel@localhost am "$@"; then
+	if ! git -C "$dir" -c user.name=unkernel -c user.email=unkernel@localhost am --committer-date-is-author-date "$@"; then
 		git -C "$dir" am --abort || true
 		echo "patches did not apply in $dir" >&2
 		return 1
